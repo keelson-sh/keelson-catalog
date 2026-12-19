@@ -176,3 +176,7 @@ Hub: /blog/search-guide
    pages (for a restructure), and recommended links for each key page.
 6. **Redirect map,** for a restructure or migration: every old URL to its
    closest new one.
+
+If the SEO audit skill (`seo-audit`) is installed, use
+[it](../seo-audit/SKILL.md) for XML sitemaps, indexing and other technical
+checks, and to check the site after a restructure or migration.

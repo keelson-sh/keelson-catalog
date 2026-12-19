@@ -6,6 +6,7 @@
   "license": "MIT",
   "skills": [{ "name": "site-architecture", "invocation": "auto" }],
   "facts": { "reads": ["brief"] },
+  "suggests": ["seo-audit"],
   "origin": {
     "repository": "https://github.com/coreyhaines31/marketingskills",
     "path": "skills/site-architecture",
