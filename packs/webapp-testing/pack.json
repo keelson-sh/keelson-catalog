@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "name": "webapp-testing",
+  "version": "1.0.0",
+  "description": "A skill that tests a web app in a real browser through the Playwright MCP server: start the app, look at the rendered page, act on what is there, and check the result and the console.",
+  "license": "Apache-2.0",
+  "skills": [{ "name": "webapp-testing", "invocation": "auto" }],
+  "mcp": [
+    {
+      "name": "playwright",
+      "command": "node",
+      "args": [
+        "node_modules/@playwright/mcp/cli.js",
+        "--headless",
+        "--isolated"
+      ]
+    }
+  ],
+  "facts": {
+    "reads": ["commands.dev", "commands.test", "stack.packageManager"]
+  },
+  "stack": ["playwright"],
+  "origin": {
+    "repository": "https://github.com/anthropics/skills",
+    "path": "skills/webapp-testing",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "license": "Apache-2.0",
+    "modified": true,
+    "licenseFile": "UPSTREAM-LICENSE"
+  }
+}
