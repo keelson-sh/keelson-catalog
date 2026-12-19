@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "name": "react",
+  "version": "1.0.0",
+  "description": "A rule for React files and a skill for writing and reviewing components: pure renders, few effects, measured performance, and component APIs built by composition.",
+  "license": "MIT",
+  "skills": [{ "name": "react-components", "invocation": "auto" }],
+  "rules": ["rules/react.md"],
+  "facts": {
+    "reads": [
+      "stack.manifests",
+      "commands.test",
+      "commands.lint",
+      "commands.dev"
+    ]
+  },
+  "stack": ["react"]
+}
