@@ -1,0 +1,50 @@
+name: Build the keelson CLI
+description: >-
+  Checks out keelson-sh/keelson at the pinned commit in
+  .github/keelson-cli.json, or at master, runs npm ci and the build, and sets
+  KEELSON_CLI to the built entry point (ADR 0074 in the CLI repository).
+inputs:
+  version:
+    description:
+      "pinned (the commit in .github/keelson-cli.json) or latest (master)"
+    required: true
+  catalog-path:
+    description: The folder the catalog is checked out in.
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Set up Node
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: 24
+    - name: Pick the CLI commit
+      id: pick
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+        PIN_FILE: ${{ inputs.catalog-path }}/.github/keelson-cli.json
+      run: |
+        case "$VERSION" in
+          pinned) ref=$(node -p "JSON.parse(require('fs').readFileSync(process.env.PIN_FILE, 'utf8')).commit") ;;
+          latest) ref=master ;;
+          *) echo "version must be pinned or latest, not $VERSION" >&2; exit 1 ;;
+        esac
+        repository=$(node -p "JSON.parse(require('fs').readFileSync(process.env.PIN_FILE, 'utf8')).repository")
+        echo "ref=$ref" >> "$GITHUB_OUTPUT"
+        echo "repository=$repository" >> "$GITHUB_OUTPUT"
+    - name: Check out the CLI
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        repository: ${{ steps.pick.outputs.repository }}
+        ref: ${{ steps.pick.outputs.ref }}
+        path: keelson-cli
+        persist-credentials: false
+    - name: Install and build the CLI
+      shell: bash
+      working-directory: keelson-cli
+      run: |
+        echo "keelson-sh/keelson at $(git rev-parse HEAD)"
+        npm ci
+        npm run build
+        echo "KEELSON_CLI=$PWD/$(node -p "require('./package.json').bin.keelson")" >> "$GITHUB_ENV"
