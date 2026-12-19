@@ -42,7 +42,7 @@ jobs:
           catalog-path: catalog
       - name: Test the scripts
         working-directory: catalog
-        run: node --test scripts/
+        run: node --test "scripts/*.test.mjs"
       - name: Validate the catalog
         working-directory: catalog
         run: node "$KEELSON_CLI" validate . --strict

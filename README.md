@@ -77,7 +77,7 @@ export KEELSON_CLI=../keelson/dist/cli/bin.js
 node "$KEELSON_CLI" validate . --strict
 node scripts/release.mjs            # the version rules; creates no tag
 node scripts/local-install.mjs      # install each bundle, print its cost
-node --test scripts/                # the scripts' own tests
+node --test "scripts/*.test.mjs"    # the scripts' own tests
 ```
 
 `scripts/release.mjs` reads the tags in your clone, so fetch them first. Its

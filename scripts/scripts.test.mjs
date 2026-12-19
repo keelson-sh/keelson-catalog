@@ -1,6 +1,6 @@
 // Tests of the CI scripts' decisions, without the CLI. Run with
-// `node --test scripts/`. The scripts' runs against a built CLI are the
-// workflow steps themselves.
+// `node --test "scripts/*.test.mjs"`. The scripts' runs against a built CLI
+// are the workflow steps themselves.
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
