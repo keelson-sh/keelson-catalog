@@ -47,11 +47,12 @@ State the diagnosis in one line with its evidence before writing, for example
 
 In B and C, read the author's taste out of the input:
 
-- Their vocabulary is a voice choice. If they write "stuff" and "ship", do not
-  upgrade to "solutions" and "deploy".
-- Where they spent words is a priority choice. Keep the emphasis.
-- What they left out is a scope choice. Do not add sections nobody asked for.
-- Their angle is the positioning. Deepen it; do not replace it with yours.
+- Keep their words. Casual words such as "stuff" and "ship" were chosen; trading
+  them for "solutions" and "deploy" erases the voice.
+- Keep their emphasis: the length they gave each point shows what matters.
+- Keep their scope: a section they left out was left out on purpose.
+- Keep their angle, which is their positioning. Sharpen it rather than swapping
+  in an angle you prefer.
 
 When they give a writing sample, match its sentence length, punctuation habits
 and paragraph openings, and use a few of its words you would not have chosen. A
@@ -61,9 +62,9 @@ sample beats the default voice.
 
 Do not write the page in one pass. Split it into named units: headline,
 subheadline, call to action, each section's heading and body, proof lines. For
-each unit, draft two or three candidates, keep the best, fix its worst flaw and
-lock it. Then assemble the page and read it once for flow. In situation B, lines
-that already work are locked from the start.
+each unit, write two or three versions, choose one, repair its weakest point,
+and then leave it alone. Then assemble the page and read it once for flow. In
+situation B, lines that already work are locked from the start.
 
 Run every line you write or keep through three questions:
 
@@ -76,12 +77,17 @@ Run every line you write or keep through three questions:
 Three passes, keep it. Two, sharpen the weak part. One or none, rewrite it from
 the facts, or mark what is missing as `[NEED: ...]`.
 
-Most lines should be plain, specific and declarative. A page gets one or two
-punchy moments, usually the headline and one section; when every line tries to
-land, none does.
+Write most lines as plain, specific statements. Save the striking lines for one
+or two places, usually the headline and one section; a page where every line
+reaches for effect lands none of them.
 
 Before delivering, check each change: is it better for a reason you can name, or
 only different? Revert the ones you cannot justify, above all in B and C.
+
+_The diagnosis, the three questions and drafting in locked units are adapted
+from Profound's `improved-copywriting` skill
+([skills-marketing-library](https://github.com/retieedra-profound/skills-marketing-library),
+MIT), re-expressed for this skill._
 
 ## Principles
 

@@ -204,3 +204,31 @@ Run this on every draft before delivering it:
 
 If a fix needs information you do not have, flag it rather than writing around
 it.
+
+## Sources
+
+Patterns and evidence drawn from these, rewritten in our own words:
+
+- Wikipedia,
+  [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
+  (WikiProject AI Cleanup)
+- Kobak et al., excess vocabulary in over 15 million PubMed abstracts
+  ([arXiv 2406.07016](https://arxiv.org/abs/2406.07016))
+- Juzek & Ward,
+  [Why Does ChatGPT "Delve" So Much?](https://aclanthology.org/2025.coling-main.426/)
+  (COLING 2025)
+- Paech et al., Antislop ([arXiv 2510.15061](https://arxiv.org/abs/2510.15061))
+  and [EQ-Bench Slop Score](https://eqbench.com/slop-score.html)
+- [tropes.fyi](https://tropes.fyi/tropes-md), a catalog of AI writing tropes
+- Charlie Guo,
+  [The Field Guide to AI Slop](https://www.ignorance.ai/p/the-field-guide-to-ai-slop)
+- Blake Stockton,
+  [Don't write like AI: negation](https://www.blakestockton.com/p/dont-write-like-ai-1-101-negation)
+- Profound's `humanizer` and `improved-copywriting` skills and Wispr Flow's
+  `writing` skill, published in
+  [skills-marketing-library](https://github.com/retieedra-profound/skills-marketing-library)
+  (MIT): the build-a-writer questions, human-writing traits and
+  second-generation tells
+- Counter-view:
+  [A case for the defense](https://robotsatemyhomework.substack.com/p/ai-writing-patterns)
+  (devices are fine when chosen, not defaulted)
