@@ -3,5 +3,5 @@
   "name": "core",
   "version": "1.0.0",
   "description": "The packs every repository gets; init and adopt install it.",
-  "packs": ["read-only-guard"]
+  "packs": ["read-only-guard", "working-agreements"]
 }
