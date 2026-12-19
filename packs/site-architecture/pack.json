@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "name": "site-architecture",
+  "version": "1.0.0",
+  "description": "A skill that plans a website's pages, hierarchy, navigation, URLs and internal links, with references for each site type, navigation patterns, diagrams, platforms and migrations.",
+  "license": "MIT",
+  "skills": [{ "name": "site-architecture", "invocation": "auto" }],
+  "facts": { "reads": ["brief"] },
+  "origin": {
+    "repository": "https://github.com/coreyhaines31/marketingskills",
+    "path": "skills/site-architecture",
+    "commit": "90606af73c0848bc7d86e011a2e305c83961e0b3",
+    "license": "MIT",
+    "modified": true,
+    "licenseFile": "UPSTREAM-LICENSE"
+  }
+}
