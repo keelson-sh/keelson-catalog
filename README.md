@@ -21,8 +21,6 @@ scripts/                        the CI steps, as plain Node scripts
 The format of packs and bundles is in
 [Pack format](https://github.com/keelson-sh/keelson/blob/master/docs/spec/pack-format.md).
 A bundle lists at least one pack, and only packs that exist in this catalog.
-`web-frontend`, `backend` and `websites-marketing` are added with their first
-pack.
 
 ## Publishing a version
 
@@ -36,7 +34,7 @@ Nobody tags by hand. A version exists when CI tags it:
    version fails, and so does a major-level change without a major version. It
    then installs each bundle from the checkout into a fresh repository and
    prints each bundle's passive context cost.
-3. After the merge to `main`, the release job runs `keelson release --yes`,
+3. After the merge to `master`, the release job runs `keelson release --yes`,
    which creates the tag `keelson/<name>/v<version>` for each changed pack and
    bundle, and pushes the tags.
 4. CI then installs every bundle from this repository's URL at the new tags,
@@ -47,7 +45,16 @@ CI builds the CLI from the commit of `keelson-sh/keelson` that
 uses the CLI's `master` and is for information only. Moving the pin is a change
 to that file
 ([ADR 0074](https://github.com/keelson-sh/keelson/blob/master/docs/adr/0074-catalog-ci-runs-the-cli-from-a-pinned-commit.md)).
-Branch protection requires the check `Check (pinned CLI)`.
+
+The default branch, `master`, has a ruleset: no deletion, no force push, a pull
+request for every change, and the check `Check (pinned CLI)` must pass. A second
+ruleset on `refs/tags/keelson/*` blocks creating, moving and deleting tags,
+except through a deploy key. The release job pushes the tags with a write deploy
+key, stored as the secret `RELEASE_DEPLOY_KEY` of the `release` environment,
+which only `master` can use. The job's own token is read-only, and no other job
+sees the key. A deploy key is used because the GitHub Actions app cannot bypass
+a ruleset
+([Recommended protections](https://github.com/keelson-sh/keelson/blob/master/docs/spec/sources-and-trust.md#recommended-protections-for-the-catalog-repository)).
 
 ## Trying a pack from a local checkout
 
