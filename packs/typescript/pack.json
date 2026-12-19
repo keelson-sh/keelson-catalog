@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "name": "typescript",
+  "version": "1.0.0",
+  "description": "A rule for TypeScript files: types that tell the truth, data checked where it enters, states the compiler can check, and no silenced errors.",
+  "license": "MIT",
+  "rules": ["rules/typescript.md"],
+  "facts": { "reads": ["commands.build", "commands.lint"] },
+  "stack": ["typescript"],
+  "detect": [{ "anyFile": ["tsconfig.json"] }]
+}
