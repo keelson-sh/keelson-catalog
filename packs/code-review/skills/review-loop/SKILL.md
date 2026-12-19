@@ -1,5 +1,5 @@
 ---
-name: code-review
+name: review-loop
 description:
   Asks for a review of finished work and acts on review feedback. Briefs a
   reviewer with the requirements and the commit range, then checks each comment
