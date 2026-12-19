@@ -3,5 +3,5 @@
   "name": "web-frontend",
   "version": "1.0.0",
   "description": "Packs for building and testing web interfaces.",
-  "packs": ["typescript", "react"]
+  "packs": ["typescript", "react", "frontend-design"]
 }
