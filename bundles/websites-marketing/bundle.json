@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "name": "websites-marketing",
+  "version": "1.0.0",
+  "description": "Packs for a website's copy, search health and structure.",
+  "packs": ["copywriting"]
+}
