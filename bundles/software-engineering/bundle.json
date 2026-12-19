@@ -8,6 +8,7 @@
     "engineering-quality",
     "implement-feature",
     "tdd",
-    "fix-bug"
+    "fix-bug",
+    "code-review"
   ]
 }
