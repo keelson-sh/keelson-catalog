@@ -8,7 +8,7 @@
 //
 // Without --tag (pull requests): runs release without --yes, which checks
 // everything and creates no tag, and lists the tags a merge would create.
-// With --tag (the main branch): runs release --yes, which creates the tags
+// With --tag (the master branch): runs release --yes, which creates the tags
 // at HEAD. With --push it also pushes them to origin. Nobody tags by hand.
 // The created tags go to GITHUB_OUTPUT as `tags`, separated by spaces.
 // Exits 1 on a validation error, a version-rule failure or a refusal.

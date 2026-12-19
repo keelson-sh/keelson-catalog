@@ -1,4 +1,4 @@
-// The main-branch install test (ADR 0075 in the CLI repository). After the
+// The master-branch install test (ADR 0075 in the CLI repository). After the
 // release job has pushed the new tags: a fresh fixture repository, the
 // official catalog's URL as the source `official`, every bundle added with
 // --yes, packs with hooks, MCP entries and checks included, then

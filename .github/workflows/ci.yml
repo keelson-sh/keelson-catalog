@@ -6,7 +6,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [master]
 
 permissions:
   contents: read
@@ -56,12 +56,16 @@ jobs:
 
   release:
     name: Release
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     needs: check
     runs-on: ubuntu-latest
-    # The only job that may write: it pushes the version tags.
+    # The only job that may write the version tags. The tag ruleset lets only
+    # a deploy key push keelson/* tags, so the push goes through the key in
+    # RELEASE_DEPLOY_KEY, a secret of the release environment that only master
+    # can use. The job token stays read-only.
+    environment: release
     permissions:
-      contents: write
+      contents: read
     concurrency:
       group: release
       cancel-in-progress: false
@@ -72,16 +76,26 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: catalog
-          fetch-depth: 0
-          fetch-tags: true
+          persist-credentials: false
       - name: Build the CLI
         uses: ./catalog/.github/actions/build-cli
         with:
           version: pinned
           catalog-path: catalog
+      # A second checkout, after the CLI build, so that the key is on disk only
+      # for the release step. With ssh-key, origin is git@github.com:... and
+      # the local git config's core.sshCommand uses the key; the post-job step
+      # removes it.
+      - name: Check out the catalog with the deploy key
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: release
+          fetch-depth: 0
+          fetch-tags: true
+          ssh-key: ${{ secrets.RELEASE_DEPLOY_KEY }}
       - name: Tag new versions and push the tags
         id: release
-        working-directory: catalog
+        working-directory: release
         run: node scripts/release.mjs --tag --push
 
   official-install:
