@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "name": "seo-audit",
+  "version": "1.0.0",
+  "description": "A skill that audits a website for search engines in order of impact, from crawling and indexing to on-page content, with references for multilingual and local sites and for pages close to the first page.",
+  "license": "MIT",
+  "skills": [{ "name": "seo-audit", "invocation": "auto" }],
+  "facts": { "reads": ["brief", "commands.build", "commands.dev"] },
+  "suggests": ["site-architecture"],
+  "origin": {
+    "repository": "https://github.com/coreyhaines31/marketingskills",
+    "path": "skills/seo-audit",
+    "commit": "90606af73c0848bc7d86e011a2e305c83961e0b3",
+    "license": "MIT",
+    "modified": true,
+    "licenseFile": "UPSTREAM-LICENSE"
+  }
+}
