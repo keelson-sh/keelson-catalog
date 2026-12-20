@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "name": "backend-setup",
+  "version": "1.0.0",
+  "description": "The backend bundle's setup skill for Python: sets up ruff for lint and format, pytest and a CI workflow that runs the project's checks and keelson's verify, then records the commands and the project's testing conventions.",
+  "license": "MIT",
+  "skills": [{ "name": "backend-setup", "invocation": "manual" }],
+  "facts": {
+    "reads": [
+      "language.prose",
+      "stack.packageManager",
+      "stack.manifests",
+      "commands.install",
+      "commands.test",
+      "commands.lint",
+      "commands.format",
+      "testing-conventions"
+    ],
+    "writes": ["testing-conventions"]
+  },
+  "stack": ["python", "ruff", "pytest", "uv", "pip"]
+}
