@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "name": "web-frontend-setup",
+  "version": "1.0.0",
+  "description": "The web-frontend bundle's setup skill: sets up ESLint, Prettier, TypeScript in strict mode and a CI workflow that runs the project's checks and keelson's verify, then records the commands and the project's testing conventions.",
+  "license": "MIT",
+  "skills": [{ "name": "web-frontend-setup", "invocation": "manual" }],
+  "facts": {
+    "reads": [
+      "language.prose",
+      "stack.packageManager",
+      "stack.manifests",
+      "commands.install",
+      "commands.build",
+      "commands.test",
+      "commands.lint",
+      "commands.format",
+      "testing-conventions"
+    ],
+    "writes": ["testing-conventions"]
+  },
+  "stack": ["typescript", "eslint", "prettier"]
+}
