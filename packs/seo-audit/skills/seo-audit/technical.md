@@ -55,11 +55,11 @@ in this order.
 
 **Thresholds for a good page:**
 
-| Metric                                                                        | Good         |
-| ----------------------------------------------------------------------------- | ------------ |
-| Largest Contentful Paint (LCP) <!-- keelson-ignore product-name: a metric --> | under 2.5 s  |
-| Interaction to Next Paint (INP)                                               | under 200 ms |
-| Cumulative Layout Shift (CLS)                                                 | under 0.1    |
+| Metric                          | Good         |
+| ------------------------------- | ------------ |
+| Largest Contentful Paint (LCP)  | under 2.5 s  |
+| Interaction to Next Paint (INP) | under 200 ms |
+| Cumulative Layout Shift (CLS)   | under 0.1    |
 
 **Factors:** server response time, image size and format, script execution, CSS
 delivery, caching headers, a CDN, font loading.

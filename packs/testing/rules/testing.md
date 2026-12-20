@@ -21,6 +21,11 @@ applies-to:
 A test suite earns its cost when it fails for real breaks, passes otherwise, and
 runs fast enough that people run it. Spend tests where a break would hurt.
 
+When the project has its own testing conventions (`docs.testing-conventions`),
+read them first: where tests live, the framework and runner, naming, fixtures
+and what is mocked. Where they and this rule differ, the project's conventions
+win.
+
 ## What deserves a test
 
 - Behavior that callers depend on: public functions, endpoints, commands,

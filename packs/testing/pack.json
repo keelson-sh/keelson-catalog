@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "name": "testing",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A rule for test files in any stack: what deserves a test, the level to test it at, test data and fakes, flaky tests, and coverage judged by cases rather than a percentage.",
   "license": "MIT",
   "rules": ["rules/testing.md"],
-  "facts": { "reads": ["commands.test"] }
+  "facts": { "reads": ["commands.test", "testing-conventions"] }
 }

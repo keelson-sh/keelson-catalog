@@ -58,8 +58,9 @@ a ruleset
 
 ## Trying a pack from a local checkout
 
-Build the CLI (`npm ci && npm run build` in a checkout of `keelson-sh/keelson`),
-then, in a test repository:
+Install the CLI, published as `@keelson-sh/keelson` (a bare `npx keelson` runs
+an unrelated package), or build it (`npm ci && npm run build` in a checkout of
+`keelson-sh/keelson`). Then, in a test repository:
 
 ```
 keelson source add dev ../keelson-catalog
