@@ -34,11 +34,13 @@ Nobody tags by hand. A version exists when CI tags it:
    version fails, and so does a major-level change without a major version. It
    then installs each bundle from the checkout into a fresh repository and
    prints each bundle's passive context cost.
-3. After the merge to `master`, the release job runs `keelson release --yes`,
-   which creates the tag `keelson/<name>/v<version>` for each changed pack and
-   bundle, and pushes the tags.
-4. CI then installs every bundle from this repository's URL at the new tags,
-   packs with hooks, MCP entries and checks included, and runs `keelson verify`.
+3. After the merge to `master` and CI passing there, the Release workflow
+   (`.github/workflows/release.yml`) runs `keelson release --yes`, which creates
+   the tag `keelson/<name>/v<version>` for each changed pack and bundle, and
+   pushes the tags.
+4. The Release workflow then installs every bundle from this repository's URL at
+   the new tags, packs with hooks, MCP entries and checks included, and runs
+   `keelson verify`.
 
 CI builds the CLI from the commit of `keelson-sh/keelson` that
 `.github/keelson-cli.json` names, and its findings block a merge. A second run
