@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "name": "python-django",
+  "version": "0.1.0",
+  "description": "Packs for server-side code and its tests.",
+  "packs": ["django", "testing", "python-django-setup"],
+  "stack": ["python", "django"]
+}

@@ -1,10 +1,10 @@
 ---
-name: backend-setup
+name: python-django-setup
 description:
   Sets up a Python backend's lint, format, tests and CI with ruff and a test
   runner, then records the commands and the project's testing conventions. Use
-  when the user asks to run backend-setup, or when kickoff reaches the
-  conventions step for the backend bundle.
+  when the user asks to run python-django-setup, or when kickoff reaches the
+  conventions step for the python-django bundle.
 disable-model-invocation: true
 metadata:
   opencode/autoinvoke: false
