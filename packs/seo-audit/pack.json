@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "seo-audit",
-  "version": "1.0.1",
+  "version": "0.1.0",
   "description": "A skill that audits a website for search engines in order of impact, from crawling and indexing to on-page content, with references for multilingual and local sites and for pages close to the first page.",
   "license": "MIT",
   "skills": [{ "name": "seo-audit", "invocation": "auto" }],

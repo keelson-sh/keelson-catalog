@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "site-architecture",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "A skill that plans a website's pages, hierarchy, navigation, URLs and internal links, with references for each site type, navigation patterns, diagrams, platforms and migrations.",
   "license": "MIT",
   "skills": [{ "name": "site-architecture", "invocation": "auto" }],

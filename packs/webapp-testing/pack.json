@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "webapp-testing",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "A skill that tests a web app in a real browser through the Playwright MCP server: start the app, look at the rendered page, act on what is there, and check the result and the console.",
   "license": "Apache-2.0",
   "skills": [{ "name": "webapp-testing", "invocation": "auto" }],

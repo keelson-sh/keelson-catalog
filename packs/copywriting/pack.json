@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "copywriting",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "A skill that writes and rewrites marketing page copy: it diagnoses the input first, drafts in locked units, keeps every claim supportable and removes phrasing that reads as generated.",
   "license": "MIT",
   "skills": [{ "name": "copywriting", "invocation": "auto" }],
