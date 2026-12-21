@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "name": "persian-writing",
+  "version": "0.1.0",
+  "description": "A rule for writing Persian text: ask how names are spelled and which register to use, then keep to it, with the half-space, Persian letters, punctuation and digits used correctly.",
+  "license": "MIT",
+  "rules": ["rules/persian-writing.md"],
+  "facts": { "reads": ["language.ui", "language.prose", "glossary"] }
+}

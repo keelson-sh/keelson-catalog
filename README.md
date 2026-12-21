@@ -89,6 +89,15 @@ Packs for server-side code and its tests. Stack: python, django.
 | `testing`             | A rule for test files in any stack: what deserves a test, the level to test it at, test data and fakes, flaky tests, and coverage judged by cases rather than a percentage.                                                         |
 | `python-django-setup` | The python-django bundle's setup skill for Python: sets up ruff for lint and format, pytest and a CI workflow that runs the project's checks and keelson's verify, then records the commands and the project's testing conventions. |
 
+### In no bundle
+
+Language-specific packs, found with `keelson browse --language <tag>` or the
+`find-packs` skill.
+
+| Pack              | What it is                                                                                                                                                                                         |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `persian-writing` | A rule for writing Persian text: ask how names are spelled and which register to use, then keep to it, with the half-space, Persian letters, punctuation and digits used correctly. Languages: fa. |
+
 ## Publishing a version
 
 Nobody tags by hand. A version exists when CI tags it:
