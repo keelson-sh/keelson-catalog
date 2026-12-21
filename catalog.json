@@ -67,6 +67,11 @@
       "category": "planning",
       "roles": ["planner"]
     },
+    "persian-writing": {
+      "category": "writing",
+      "roles": ["writer"],
+      "languages": ["fa"]
+    },
     "python-django-setup": {
       "category": "development",
       "roles": ["developer"]
