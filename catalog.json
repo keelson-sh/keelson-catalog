@@ -116,5 +116,57 @@
       "category": "planning",
       "roles": ["planner", "developer"]
     }
-  }
+  },
+  "listed": [
+    {
+      "name": "addyosmani-debugging",
+      "repository": "https://github.com/addyosmani/agent-skills",
+      "path": "skills/debugging-and-error-recovery",
+      "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+      "license": "MIT",
+      "category": "development",
+      "roles": ["developer"],
+      "description": "Guides systematic root-cause debugging. Use when tests fail, builds break, something that worked yesterday broke, behavior doesn't match expectations, or you encounter any unexpected error. Use when you need to figure out what broke and why — a systematic approach to finding…"
+    },
+    {
+      "name": "mattpocock-diagnosing-bugs",
+      "repository": "https://github.com/mattpocock/skills",
+      "path": "skills/engineering/diagnosing-bugs",
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "license": "MIT",
+      "category": "development",
+      "roles": ["developer"],
+      "description": "Diagnosis loop for hard bugs and performance regressions. Use when the user says \"diagnose\"/\"debug this\", or reports something broken/throwing/failing/slow."
+    },
+    {
+      "name": "mattpocock-tdd",
+      "repository": "https://github.com/mattpocock/skills",
+      "path": "skills/engineering/tdd",
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "license": "MIT",
+      "category": "development",
+      "roles": ["developer"],
+      "description": "Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions \"red-green-refactor\", or wants integration tests."
+    },
+    {
+      "name": "superpowers-systematic-debugging",
+      "repository": "https://github.com/obra/superpowers",
+      "path": "skills/systematic-debugging",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "license": "MIT",
+      "category": "development",
+      "roles": ["developer"],
+      "description": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes"
+    },
+    {
+      "name": "superpowers-tdd",
+      "repository": "https://github.com/obra/superpowers",
+      "path": "skills/test-driven-development",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "license": "MIT",
+      "category": "development",
+      "roles": ["developer"],
+      "description": "Use when implementing any feature or bugfix, before writing implementation code"
+    }
+  ]
 }
