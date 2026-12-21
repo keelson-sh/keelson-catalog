@@ -1,10 +1,10 @@
 ---
-name: web-frontend-setup
+name: typescript-react-setup
 description:
   Sets up a web frontend's lint, format, strict type check, tests and CI, then
   records the commands and the project's testing conventions. Use when the user
-  asks to run web-frontend-setup, or when kickoff reaches the conventions step
-  for the web-frontend bundle.
+  asks to run typescript-react-setup, or when kickoff reaches the conventions
+  step for the typescript-react bundle.
 disable-model-invocation: true
 metadata:
   opencode/autoinvoke: false

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "name": "web-frontend",
+  "name": "typescript-react",
   "version": "0.1.0",
   "description": "Packs for building and testing web interfaces.",
   "packs": [
@@ -8,6 +8,7 @@
     "react",
     "frontend-design",
     "webapp-testing",
-    "web-frontend-setup"
-  ]
+    "typescript-react-setup"
+  ],
+  "stack": ["typescript", "react"]
 }

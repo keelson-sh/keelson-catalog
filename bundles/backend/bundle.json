@@ -1,7 +1,0 @@
-{
-  "schema": 1,
-  "name": "backend",
-  "version": "0.1.0",
-  "description": "Packs for server-side code and its tests.",
-  "packs": ["python-django", "testing", "backend-setup"]
-}

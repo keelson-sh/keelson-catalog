@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "name": "web-frontend-setup",
+  "name": "typescript-react-setup",
   "version": "0.1.0",
-  "description": "The web-frontend bundle's setup skill: sets up ESLint, Prettier, TypeScript in strict mode and a CI workflow that runs the project's checks and keelson's verify, then records the commands and the project's testing conventions.",
+  "description": "The typescript-react bundle's setup skill: sets up ESLint, Prettier, TypeScript in strict mode and a CI workflow that runs the project's checks and keelson's verify, then records the commands and the project's testing conventions.",
   "license": "MIT",
-  "skills": [{ "name": "web-frontend-setup", "invocation": "manual" }],
+  "skills": [{ "name": "typescript-react-setup", "invocation": "manual" }],
   "facts": {
     "reads": [
       "language.prose",

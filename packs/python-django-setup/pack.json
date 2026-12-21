@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "name": "backend-setup",
+  "name": "python-django-setup",
   "version": "0.1.0",
-  "description": "The backend bundle's setup skill for Python: sets up ruff for lint and format, pytest and a CI workflow that runs the project's checks and keelson's verify, then records the commands and the project's testing conventions.",
+  "description": "The python-django bundle's setup skill for Python: sets up ruff for lint and format, pytest and a CI workflow that runs the project's checks and keelson's verify, then records the commands and the project's testing conventions.",
   "license": "MIT",
-  "skills": [{ "name": "backend-setup", "invocation": "manual" }],
+  "skills": [{ "name": "python-django-setup", "invocation": "manual" }],
   "facts": {
     "reads": [
       "language.prose",
