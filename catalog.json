@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "categories": {
+    "planning": "Shaping an idea: interviews, briefs, backlogs and decisions",
+    "development": "Building, testing and fixing software",
+    "design": "How a product looks and feels",
+    "writing": "Copy and documents",
+    "marketing": "Search, site structure and conversion"
+  },
+  "roles": {
+    "planner": "Turns ideas into plans and decisions",
+    "developer": "Builds and fixes the software",
+    "designer": "Shapes how the product looks and feels",
+    "writer": "Writes the product's words",
+    "marketer": "Brings people to the product"
+  },
+  "packs": {
+    "code-review": {
+      "category": "development",
+      "roles": ["developer"]
+    },
+    "copywriting": {
+      "category": "writing",
+      "roles": ["writer", "marketer"]
+    },
+    "discover": {
+      "category": "development",
+      "roles": ["developer"]
+    },
+    "django": {
+      "category": "development",
+      "roles": ["developer"]
+    },
+    "engineering-quality": {
+      "category": "development",
+      "roles": ["developer"]
+    },
+    "find-packs": {
+      "category": "planning",
+      "roles": ["planner", "developer"]
+    },
+    "first-backlog": {
+      "category": "planning",
+      "roles": ["planner"]
+    },
+    "fix-bug": {
+      "category": "development",
+      "roles": ["developer"]
+    },
+    "frontend-design": {
+      "category": "design",
+      "roles": ["designer", "developer"]
+    },
+    "git-guard": {
+      "category": "development",
+      "roles": ["developer"]
+    },
+    "grilling": {
+      "category": "planning",
+      "roles": ["planner"]
+    },
+    "implement-feature": {
+      "category": "development",
+      "roles": ["developer"]
+    },
+    "kickoff": {
+      "category": "planning",
+      "roles": ["planner"]
+    },
+    "python-django-setup": {
+      "category": "development",
+      "roles": ["developer"]
+    },
+    "react": {
+      "category": "development",
+      "roles": ["developer"]
+    },
+    "read-only-guard": {
+      "category": "development",
+      "roles": ["developer"]
+    },
+    "seo-audit": {
+      "category": "marketing",
+      "roles": ["marketer"]
+    },
+    "site-architecture": {
+      "category": "marketing",
+      "roles": ["marketer", "designer"]
+    },
+    "tdd": {
+      "category": "development",
+      "roles": ["developer"]
+    },
+    "testing": {
+      "category": "development",
+      "roles": ["developer"]
+    },
+    "typescript": {
+      "category": "development",
+      "roles": ["developer"]
+    },
+    "typescript-react-setup": {
+      "category": "development",
+      "roles": ["developer"]
+    },
+    "webapp-testing": {
+      "category": "development",
+      "roles": ["developer"]
+    },
+    "working-agreements": {
+      "category": "planning",
+      "roles": ["planner", "developer"]
+    }
+  }
+}

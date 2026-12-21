@@ -24,7 +24,8 @@ A bundle lists at least one pack, and only packs that exist in this catalog.
 
 ## Packs and bundles
 
-Every pack, by the bundle that lists it. A stack bundle has a `stack`, and
+Every pack, by the bundle that lists it. `keelson browse` shows the same packs
+as a tree by category, from `catalog.json`. A stack bundle has a `stack`, and
 `init` does not offer it: kickoff proposes it once the stack is decided, and
 `adopt` finds it from the repository's files. Keep this list in step with
 `packs/` and `bundles/`.
@@ -41,6 +42,7 @@ The packs every repository gets; init always installs it.
 | `discover`           | A skill that reads an existing codebase, drafts project-owned rules for the conventions it actually follows, each with the files that show it, and writes the ones the user confirms.                                                                          |
 | `read-only-guard`    | Tells the agent, right after it edits a file an installed pack owns, that the edit will fail verify and that changing the file means forking its pack.                                                                                                         |
 | `working-agreements` | Three rules: decisions made with the user are written into the repository, one file each; the agent asks one clear question instead of guessing; and the project's documents stay small files in indexed folders.                                              |
+| `find-packs`         | A skill that finds packs fitting the project in the catalogs it uses, explains them in the user's language and adds the ones the user picks.                                                                                                                   |
 
 ### `software-engineering`
 
