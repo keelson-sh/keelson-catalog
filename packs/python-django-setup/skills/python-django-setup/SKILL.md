@@ -17,8 +17,9 @@ and write down what they are. The files you write belong to the project; change
 them as the project needs. This skill is for Python only: for another language,
 say so and stop.
 
-Run `keelson` when it is installed, otherwise `npx @keelson-sh/keelson`. A bare
-`npx keelson` fetches an unrelated package.
+Run `keelson` when it is installed, otherwise `npx --yes @keelson-sh/keelson`
+(`--yes` so npx does not stop to ask). A bare `npx keelson` fetches an unrelated
+package.
 
 ## Before you start
 

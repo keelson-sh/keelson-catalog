@@ -22,6 +22,71 @@ The format of packs and bundles is in
 [Pack format](https://github.com/keelson-sh/keelson/blob/master/docs/spec/pack-format.md).
 A bundle lists at least one pack, and only packs that exist in this catalog.
 
+## Packs and bundles
+
+Every pack, by the bundle that lists it. A stack bundle has a `stack`, and
+`init` does not offer it: kickoff proposes it once the stack is decided, and
+`adopt` finds it from the repository's files. Keep this list in step with
+`packs/` and `bundles/`.
+
+### `core`
+
+The packs every repository gets; init always installs it.
+
+| Pack                 | What it is                                                                                                                                                                                                                                                     |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `kickoff`            | A skill that interviews the user about a new project before any code exists, writes the brief, scenarios, brand, decisions, glossary and facts as small indexed documents, and scaffolds the project with its stack's official generator, one phase at a time. |
+| `grilling`           | A skill for interviewing the user about a plan or an idea until both share one understanding: a recommended answer per question, facts looked up, nothing assumed silently, answers played back.                                                               |
+| `first-backlog`      | A skill that turns a confirmed project brief into a short ordered list of one-session tasks for the first milestone, each with its outcome and how to tell it is done.                                                                                         |
+| `discover`           | A skill that reads an existing codebase, drafts project-owned rules for the conventions it actually follows, each with the files that show it, and writes the ones the user confirms.                                                                          |
+| `read-only-guard`    | Tells the agent, right after it edits a file an installed pack owns, that the edit will fail verify and that changing the file means forking its pack.                                                                                                         |
+| `working-agreements` | Three rules: decisions made with the user are written into the repository, one file each; the agent asks one clear question instead of guessing; and the project's documents stay small files in indexed folders.                                              |
+
+### `software-engineering`
+
+Everyday engineering packs for any stack.
+
+| Pack                  | What it is                                                                                                                                                                       |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `git-guard`           | Blocks git commands that throw away work that cannot be recovered, or rewrite shared history, before an agent runs them.                                                         |
+| `engineering-quality` | An always-on rule: a definition of done in proportion to the change, from a typo to a migration.                                                                                 |
+| `implement-feature`   | A skill that builds a change from a named data shape: the data and its invariants first, then the interface, then code and tests, then proof that it works.                      |
+| `tdd`                 | A skill for test-first development: a failing test seen failing, the least code that passes it, a cleanup with the tests green, plus a reference on writing tests that can fail. |
+| `fix-bug`             | A skill that fixes a bug from its root cause: a command that reproduces it, a shrunk repro, ranked hypotheses tested one at a time, then a fix with a regression test.           |
+| `code-review`         | A skill for asking for a code review and acting on one: a brief for the reviewer, then each comment checked against the code before it is fixed or answered with reasons.        |
+
+### `websites-marketing`
+
+Packs for a website's copy, search health and structure.
+
+| Pack                | What it is                                                                                                                                                                                                  |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `copywriting`       | A skill that writes and rewrites marketing page copy: it diagnoses the input first, drafts in locked units, keeps every claim supportable and removes phrasing that reads as generated.                     |
+| `seo-audit`         | A skill that audits a website for search engines in order of impact, from crawling and indexing to on-page content, with references for multilingual and local sites and for pages close to the first page. |
+| `site-architecture` | A skill that plans a website's pages, hierarchy, navigation, URLs and internal links, with references for each site type, navigation patterns, diagrams, platforms and migrations.                          |
+
+### `typescript-react`
+
+Packs for building and testing web interfaces. Stack: typescript, react.
+
+| Pack                     | What it is                                                                                                                                                                                                                             |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `typescript`             | A rule for TypeScript files: types that tell the truth, data checked where it enters, states the compiler can check, and no silenced errors.                                                                                           |
+| `react`                  | A rule for React files and a skill for writing and reviewing components: pure renders, few effects, measured performance, and component APIs built by composition.                                                                     |
+| `frontend-design`        | A skill that gives an interface a deliberate visual identity instead of generated-looking defaults: a design plan checked against the brief, then built and critiqued.                                                                 |
+| `webapp-testing`         | A skill that tests a web app in a real browser through the Playwright MCP server: start the app, look at the rendered page, act on what is there, and check the result and the console.                                                |
+| `typescript-react-setup` | The typescript-react bundle's setup skill: sets up ESLint, Prettier, TypeScript in strict mode and a CI workflow that runs the project's checks and keelson's verify, then records the commands and the project's testing conventions. |
+
+### `python-django`
+
+Packs for server-side code and its tests. Stack: python, django.
+
+| Pack                  | What it is                                                                                                                                                                                                                          |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `django`              | A rule for Django projects: migrations that ship with model changes, queries without N+1, validated input, atomic writes, secrets out of code and the security defaults left on.                                                    |
+| `testing`             | A rule for test files in any stack: what deserves a test, the level to test it at, test data and fakes, flaky tests, and coverage judged by cases rather than a percentage.                                                         |
+| `python-django-setup` | The python-django bundle's setup skill for Python: sets up ruff for lint and format, pytest and a CI workflow that runs the project's checks and keelson's verify, then records the commands and the project's testing conventions. |
+
 ## Publishing a version
 
 Nobody tags by hand. A version exists when CI tags it:
