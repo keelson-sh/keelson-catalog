@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "python-django",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "A rule for Django projects: migrations that ship with model changes, queries without N+1, validated input, atomic writes, secrets out of code and the security defaults left on.",
   "license": "MIT",
   "rules": ["rules/python-django.md"],

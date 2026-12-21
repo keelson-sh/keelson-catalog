@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "frontend-design",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "A skill that gives an interface a deliberate visual identity instead of generated-looking defaults: a design plan checked against the brief, then built and critiqued.",
   "license": "Apache-2.0",
   "skills": [{ "name": "frontend-design", "invocation": "auto" }],
