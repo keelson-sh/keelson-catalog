@@ -13,12 +13,15 @@ in
 ```
 packs/<pack>/pack.json          one folder per pack
 bundles/<bundle>/bundle.json    the packs a bundle subscribes a repository to
+catalog.json                    the index keelson browse reads: categories, roles,
+                                each pack's entry and the listed outside skills
 scripts/                        the CI steps, as plain Node scripts
 .github/keelson-cli.json        the CLI commit that CI runs
 .github/workflows/ci.yml        CI
+.github/workflows/release.yml   tags new versions on master
 ```
 
-The format of packs and bundles is in
+The format of packs, bundles and the index is in
 [Pack format](https://github.com/keelson-sh/keelson/blob/master/docs/spec/pack-format.md).
 A bundle lists at least one pack, and only packs that exist in this catalog.
 
@@ -136,9 +139,11 @@ a ruleset
 
 ## Trying a pack from a local checkout
 
-Install the CLI, published as `@keelson-sh/keelson` (a bare `npx keelson` runs
-an unrelated package), or build it (`npm ci && npm run build` in a checkout of
-`keelson-sh/keelson`). Then, in a test repository:
+Install the CLI with `npm install -g @keelson-sh/keelson`, or build it
+(`npm ci && npm run build` in a checkout of `keelson-sh/keelson`, then run
+`node <checkout>/dist/cli/bin.js` in place of `keelson`). Without the install, a
+bare `npx keelson` does not run it: the unscoped name `keelson` on npm belongs
+to another account. Then, in a test repository:
 
 ```
 keelson source add dev ../keelson-catalog
@@ -161,8 +166,8 @@ node --test "scripts/*.test.mjs"    # the scripts' own tests
 
 `scripts/release.mjs` reads the tags in your clone, so fetch them first. Its
 `--tag` option creates tags; leave it to CI. `scripts/official-install.mjs`
-needs this repository on GitHub with its tags pushed, and fails with a message
-until then.
+installs from this repository's URL on GitHub at the pushed tags, so it tests
+only what is already released; the Release workflow runs it.
 
 ## License
 
