@@ -16,9 +16,46 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  changes:
+    # Whether a pull request touches only Markdown at the repository root,
+    # such as the README, which no check reads. The Check jobs then skip their
+    # steps. They still run, so each required check reports under its own
+    # name. A pack's content is Markdown too, so a file under packs/ is never
+    # docs. A push to master runs everything, so Release still follows a full
+    # run.
+    name: Changes
+    runs-on: ubuntu-latest
+    outputs:
+      docs_only: ${{ steps.diff.outputs.docs_only }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          docs_only=false
+          if [ "$EVENT" = "pull_request" ]; then
+            files=$(git diff --name-only "$BASE"...HEAD)
+            echo "$files"
+            # grep -v finds any path that is not Markdown at the root.
+            if ! echo "$files" | grep -qvE '^[^/]+\.md$'; then
+              docs_only=true
+            fi
+          fi
+          echo "docs_only=$docs_only" >> "$GITHUB_OUTPUT"
+
   check:
     name: Check (${{ matrix.cli }} CLI)
+    needs: changes
     runs-on: ubuntu-latest
+    # The steps run unless the change is known to be docs only, so a missing
+    # answer from the Changes job runs them.
+    env:
+      DOCS_ONLY: ${{ needs.changes.outputs.docs_only }}
     # The pinned CLI's findings block a merge; the latest CLI's are for
     # information (ADR 0074).
     continue-on-error: ${{ matrix.cli == 'latest' }}
@@ -28,6 +65,7 @@ jobs:
         cli: [pinned, latest]
     steps:
       - name: Check out the catalog
+        if: env.DOCS_ONLY != 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: catalog
@@ -36,20 +74,24 @@ jobs:
           fetch-tags: true
           persist-credentials: false
       - name: Build the CLI
+        if: env.DOCS_ONLY != 'true'
         uses: ./catalog/.github/actions/build-cli
         with:
           version: ${{ matrix.cli }}
           catalog-path: catalog
       - name: Test the scripts
+        if: env.DOCS_ONLY != 'true'
         working-directory: catalog
         run: node --test "scripts/*.test.mjs"
       - name: Validate the catalog
+        if: env.DOCS_ONLY != 'true'
         working-directory: catalog
         run: node "$KEELSON_CLI" validate . --strict
       - name: Check the version rules
+        if: env.DOCS_ONLY != 'true'
         working-directory: catalog
         run: node scripts/release.mjs
       - name: Install each bundle from this checkout
-        if: github.event_name == 'pull_request'
+        if: env.DOCS_ONLY != 'true' && github.event_name == 'pull_request'
         working-directory: catalog
         run: node scripts/local-install.mjs

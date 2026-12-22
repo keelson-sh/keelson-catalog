@@ -124,6 +124,11 @@ uses the CLI's `master` and is for information only. Moving the pin is a change
 to that file
 ([ADR 0074](https://github.com/keelson-sh/keelson/blob/master/docs/adr/0074-catalog-ci-runs-the-cli-from-a-pinned-commit.md)).
 
+A pull request that changes only Markdown at the repository root, such as this
+README, skips those steps, because no check reads it. The two Check jobs still
+report, so the pull request can merge. A push to `master` always runs
+everything.
+
 The default branch, `master`, has a ruleset: no deletion, no force push, a pull
 request for every change, and the check `Check (pinned CLI)` must pass. A second
 ruleset on `refs/tags/keelson/*` blocks creating, moving and deleting tags,
