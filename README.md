@@ -53,7 +53,7 @@ Everyday engineering packs for any stack.
 
 | Pack                  | What it is                                                                                                                                                                       |
 | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `git-guard`           | Blocks git commands that throw away work that cannot be recovered, or rewrite shared history, before an agent runs them.                                                         |
+| `git-guard`           | Blocks git commands that throw away work that cannot be recovered, rewrite shared history, or push to the default branch, before an agent runs them.                             |
 | `engineering-quality` | An always-on rule: a definition of done in proportion to the change, from a typo to a migration.                                                                                 |
 | `implement-feature`   | A skill that builds a change from a named data shape: the data and its invariants first, then the interface, then code and tests, then proof that it works.                      |
 | `tdd`                 | A skill for test-first development: a failing test seen failing, the least code that passes it, a cleanup with the tests green, plus a reference on writing tests that can fail. |
